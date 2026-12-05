@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import {
+  MONTHS,
   SYDNEY,
   VANCOUVER,
   addMonths,
@@ -140,6 +141,16 @@ export default function App() {
                 aria-label={digitalTime(wall)}
                 className="digital flex items-center justify-center gap-1.5 rounded-2xl px-2 py-1.5 roomy:gap-2.5 roomy:rounded-3xl roomy:py-2.5"
               >
+                <span
+                  aria-hidden
+                  data-testid="digital-date"
+                  className="digital-digits flex flex-col items-center border-r-2 border-[#ffd8a8]/40 pr-1.5 leading-none font-black roomy:pr-2.5"
+                >
+                  <span className="text-sm tracking-wide uppercase roomy:text-xl">
+                    {MONTHS[wall.month - 1].slice(0, 3)}
+                  </span>
+                  <span className="text-[1.75rem] tabular-nums roomy:text-5xl">{wall.day}</span>
+                </span>
                 <span aria-hidden className="text-xl roomy:text-3xl">
                   {pm ? "🌙" : "☀️"}
                 </span>

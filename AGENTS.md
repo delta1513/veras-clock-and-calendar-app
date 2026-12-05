@@ -81,7 +81,7 @@ The app is one screen. Nothing is in a menu. On a landscape tablet, the calendar
 
 ### Digital time
 
-- A digital time is above the analogue clock, for example `☀️ 8:30 AM` or `🌙 8:30 PM`. The person who gets Vera's photo can read it easily.
+- A digital time is above the analogue clock. A stacked date (3-letter month over the day number, for example `OCT` over `15`) sits on its left, so one place shows everything. Example: `☀️ 8:30 AM` or `🌙 8:30 PM`. The person who gets Vera's photo can read it easily.
 - It is read-only. It does not respond to touch.
 - It shows the same time as the clock: live, frozen, or Vancouver. The ☀️ or 🌙 matches the AM/PM switch.
 - While the time is live, the colon blinks slowly. When the time is frozen, the colon is still.
