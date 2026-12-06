@@ -202,18 +202,30 @@ export default function App() {
         className="fixed inset-x-0 bottom-0 z-20 px-3 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       >
         {/* Reset wipes Vera's edits, so it sits furthest from the left thumb. */}
-        <div className="action-bar mx-auto grid max-w-md grid-cols-2 gap-2 rounded-[1.75rem] p-2 roomy:max-w-2xl wide:max-w-5xl">
-          <button
-            type="button"
-            data-testid="btn-canada"
-            data-vancouver={vancouver}
-            aria-label={vancouver ? "Sydney" : "Vancouver"}
-            aria-pressed={vancouver}
-            onClick={toggleZone}
-            className="action-btn action-canada h-[4.5rem] rounded-3xl text-4xl"
-          >
-            {vancouver ? "🇦🇺" : "🇨🇦"}
-          </button>
+        <div className="action-bar mx-auto grid max-w-md grid-cols-2 items-center gap-2 rounded-[1.75rem] p-2 roomy:max-w-2xl wide:max-w-5xl">
+          {/* Zone toggle: the pressed side is the zone on screen. */}
+          <div data-testid="zone-toggle" role="group" className="zone-toggle grid grid-cols-2 gap-1.5 rounded-3xl p-1.5">
+            <button
+              type="button"
+              data-testid="btn-sydney"
+              aria-label="Sydney"
+              aria-pressed={!vancouver}
+              onClick={() => vancouver && toggleZone()}
+              className="zone-side zone-sydney h-[3.75rem] rounded-2xl text-4xl"
+            >
+              🇦🇺
+            </button>
+            <button
+              type="button"
+              data-testid="btn-canada"
+              aria-label="Vancouver"
+              aria-pressed={vancouver}
+              onClick={() => !vancouver && toggleZone()}
+              className="zone-side zone-canada h-[3.75rem] rounded-2xl text-4xl"
+            >
+              🇨🇦
+            </button>
+          </div>
           <button
             type="button"
             data-testid="btn-reset"

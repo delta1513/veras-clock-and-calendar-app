@@ -63,12 +63,12 @@ The app is one screen. Nothing is in a menu. On a landscape tablet, the calendar
 1. The calendar card. It has big ◀ and ▶ month arrows, the month word and the year, single-letter weekdays, and big day buttons. Today has a blue ring. The selected day is orange.
 2. The clock card. The two hand buttons and the ☀️ AM / 🌙 PM switch are on the left, near the left thumb. The digital time and the analogue clock below it are on the right.
 3. The day bar. It is a tall bar on the right side of the screen, beside the calendar and the clock. See "Day bar" below.
-4. The action bar. It is fixed at the bottom of the screen. It has 🇨🇦 Vancouver (nearest the left thumb) and 🔄 reset (furthest from the thumb, so that it is not pressed by mistake).
+4. The action bar. It is fixed at the bottom of the screen. It has a two-sided zone toggle 🇦🇺 | 🇨🇦 (nearest the left thumb) and 🔄 reset (furthest from the thumb, so that it is not pressed by mistake).
 
 ### Live and frozen
 
 - When the app opens, it shows the current date and time. The clock ticks. A thin seconds hand pulses, and a ⏱️ badge glows.
-- When Vera touches the calendar, the clock face, the AM/PM switch, or 🇨🇦, the time freezes at what is on the screen. Her change applies to that time. A 📌 badge shows the frozen state.
+- When Vera touches the calendar, the clock face, the AM/PM switch, or the zone toggle, the time freezes at what is on the screen. Her change applies to that time. A 📌 badge shows the frozen state.
 - 🔄 returns to live current time in Sydney time.
 
 ### The clock
@@ -90,7 +90,7 @@ The app is one screen. Nothing is in a menu. On a landscape tablet, the calendar
 ### Vancouver
 
 - The chosen moment is one absolute instant. The screen shows it in `Australia/Sydney` (AEST in winter, AEDT in summer) or in `America/Vancouver`. Sydney is the home zone for everyone. The app ignores the zone of the device.
-- 🇨🇦 shows the same instant in Vancouver time: the calendar, the clock, AM/PM, and the background all change. A 🇨🇦 badge shows on the clock. The button then shows 🇦🇺. 🇦🇺 converts back to Sydney time.
+- 🇨🇦 shows the same instant in Vancouver time: the calendar, the clock, AM/PM, and the background all change. A 🇨🇦 badge shows on the clock. The toggle has two sides: the pressed side (low, bright, full colour) is the zone on screen; the other side is raised, faded and pale. Tapping the pressed side does nothing. 🇦🇺 (`btn-sydney`) converts back to Sydney time; 🇨🇦 (`btn-canada`) shows Vancouver.
 - Changes that Vera makes in Vancouver mode are in Vancouver wall time.
 - `lib/time.ts` does all zone maths with `Intl.DateTimeFormat`. It handles daylight saving time. `e2e/time.spec.ts` tests it.
 

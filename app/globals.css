@@ -241,14 +241,48 @@ button:focus-visible {
   place-items: center;
 }
 
-.action-canada {
-  background: #ffe3e3;
-  box-shadow: 0 4px 0 0 #f1a9a9;
+/* Zone toggle: a groove with two sides. The pressed side is the zone on
+   screen: low, bright and full colour. The other side is raised, faded and
+   pale. */
+.zone-toggle {
+  background: #d9c9b8;
+  box-shadow: inset 0 3px 6px rgb(30 15 5 / 0.25);
+  height: 4.5rem;
 }
 
-.action-canada[aria-pressed="true"] {
-  background: #fff3bf;
-  box-shadow: 0 4px 0 0 #e9c46a;
+.zone-side {
+  display: grid;
+  place-items: center;
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.15s ease-out,
+    opacity 0.15s ease-out,
+    background 0.15s ease-out;
+}
+
+.zone-side[aria-pressed="false"] {
+  background: #fffaf0;
+  opacity: 0.55;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 0 0 #b9a58f;
+}
+
+.zone-side[aria-pressed="true"] {
+  opacity: 1;
+  transform: translateY(2px);
+  box-shadow: 0 0 0 0 transparent;
+}
+
+.zone-sydney[aria-pressed="true"] {
+  background: #ffd43b;
+  outline: 3px solid #e09f00;
+  outline-offset: -3px;
+}
+
+.zone-canada[aria-pressed="true"] {
+  background: #ff8787;
+  outline: 3px solid #e03131;
+  outline-offset: -3px;
 }
 
 .action-reset {
@@ -274,6 +308,7 @@ button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .stars,
+  .zone-side,
   .live-badge,
   .seconds-pulse,
   .digital-colon-live,
