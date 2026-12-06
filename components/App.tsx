@@ -144,22 +144,22 @@ export default function App() {
                 <span
                   aria-hidden
                   data-testid="digital-date"
-                  className="digital-digits flex flex-col items-center border-r-2 border-[#ffd8a8]/40 pr-1.5 leading-none font-black roomy:pr-2.5"
+                  className="digital-digits flex w-[2.7rem] shrink-0 flex-col items-center border-r-2 border-[#ffd8a8]/40 pr-1.5 leading-none font-black roomy:w-[4.4rem] roomy:pr-2.5"
                 >
                   <span className="text-sm tracking-wide uppercase roomy:text-xl">
                     {MONTHS[wall.month - 1].slice(0, 3)}
                   </span>
                   <span className="text-[1.75rem] tabular-nums roomy:text-5xl">{wall.day}</span>
                 </span>
-                <span aria-hidden className="text-xl roomy:text-3xl">
+                <span aria-hidden className="inline-block w-[1.25em] shrink-0 text-center text-xl roomy:text-3xl">
                   {pm ? "🌙" : "☀️"}
                 </span>
-                <span aria-hidden className="digital-digits text-[1.75rem] leading-none font-black tabular-nums roomy:text-5xl">
+                <span aria-hidden className="digital-digits inline-block w-[2.68em] shrink-0 text-center text-[1.75rem] leading-none font-black tabular-nums roomy:text-5xl">
                   {hour12(wall)}
                   <span className={live ? "digital-colon-live" : ""}>:</span>
                   {String(wall.minute).padStart(2, "0")}
                 </span>
-                <span aria-hidden className="digital-digits text-base leading-none font-extrabold roomy:text-2xl">
+                <span aria-hidden className="digital-digits inline-block w-[1.63em] shrink-0 text-center text-base leading-none font-extrabold whitespace-nowrap roomy:text-2xl">
                   {pm ? "PM" : "AM"}
                 </span>
               </div>

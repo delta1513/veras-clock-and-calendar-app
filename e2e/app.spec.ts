@@ -404,3 +404,44 @@ test("digital time above the clock follows the shown time", async ({ page }) => 
   await digital.click();
   await expect(app(page)).toHaveAttribute("data-time", "2026-10-14T21:30");
 });
+
+test("the layout never shifts when the date or time changes", async ({ page }) => {
+  // One-digit and two-digit days, short and long hours, every month name.
+  for (const size of [
+    { width: 1080, height: 810 }, // iPad landscape
+    { width: 810, height: 1080 }, // iPad portrait
+    { width: 412, height: 915 }, // phone
+  ]) {
+    await page.setViewportSize(size);
+    await open(page);
+    const ids = ["calendar", "clock-face", "digital-time", "digital-date", "action-bar", "day-bar"];
+    const snapshot = async (sideways = false) =>
+      Promise.all(
+        ids.map(async (id) => {
+          const b = (await page.getByTestId(id).boundingBox())!;
+          // Some months have a sixth week, which makes the calendar taller on
+          // purpose, so for those only the sideways position and width count.
+          return (sideways ? [id, b.x, b.width] : [id, b.x, b.y, b.width, b.height]).join(" ");
+        }),
+      );
+    const base = await snapshot();
+    const baseSideways = await snapshot(true);
+    const label = (s: string) => `${size.width}x${size.height} ${s}`;
+
+    for (const day of [1, 2, 9, 10, 14, 22, 31]) {
+      await page.getByTestId(`day-2026-10-${String(day).padStart(2, "0")}`).click();
+      expect(await snapshot(), label(`day ${day}`)).toEqual(base);
+    }
+    for (const [pos, minute] of [[1, 5], [9, 12], [12, 6], [10, 11]] as const) {
+      await tapFace(page, pos);
+      await tapFace(page, minute);
+      expect(await snapshot(), label(`time ${pos}:${minute}`)).toEqual(base);
+    }
+    await page.getByTestId("ampm-pm").click();
+    expect(await snapshot(), label("pm")).toEqual(base);
+    for (let i = 0; i < 12; i++) {
+      await page.getByTestId("month-next").click();
+      expect(await snapshot(true), label(`month +${i + 1}`)).toEqual(baseSideways);
+    }
+  }
+});
